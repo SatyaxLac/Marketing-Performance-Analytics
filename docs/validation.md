@@ -1,5 +1,22 @@
 # Audit and validation record
 
+## README release audit
+
+The audit used a clean Git export of project code and assets at `0167aba` and a new Windows Python 3.13 virtual environment. Generated workbooks, notebook outputs and charts were written to the disposable copy. The final README links were checked against the tracked repository tree.
+
+| Area | Evidence and outcome |
+| --- | --- |
+| Installation and SQL | Before installing packages, ran `python analysis/run.py` and all seven regression tests successfully. Installed the full root requirements into the new environment. `pip check` reported no broken requirements. |
+| Source, calculations and workbook | Ran the model auditor against the published workbook and again after executing the workbook builder. Both runs reconciled all 52 rows and all metrics for all 17 SQL result rows. A fresh PBIX extraction was byte-identical to the tracked CSV. The workbook builder verified all reconstructed cells. |
+| Notebooks and chart | All three notebooks executed through the published runner. Every code cell's saved text output matched its fresh output. The five-row advertising preview's 30 stored rate values also matched independently recomputed rates to the source precision. Ran the chart script and verified the generated PNG decoded. |
+| Dashboard | Compared all eight displayed headline cards, including rounding and the three mean-of-weekly-rate cards, with source calculations. All 16 region-by-product conversion cells matched the screenshot. Reviewed the six optional DAX definitions against the corresponding scorecard formulas. DAX evaluation, slicer interaction and live refresh in Desktop remain unverified because Power BI Desktop was unavailable. |
+| Documentation | All local Markdown file, directory and image links resolved in the tracked tree. Both published PNGs decoded. The three external badge URLs returned SVG images and the linked owner profile returned HTTP 200. |
+| Credentials and personal information | Scanned the tracked text, notebook contents and saved outputs, accessible PBIX and XLSX archive text, extracted Power Query and business rows. Also checked 40 historical file blobs for common key, password, private-key and email patterns. No credential match was found. A binary email-pattern match in a compressed PNG did not appear in its metadata or visible chart. The **PBIX query retains a local Windows user-profile path**. The distributed data columns contain aggregate business measures and campaign attributes. This is a scoped inspection, not a guarantee about every opaque binary field. |
+| Repository hygiene | Confirmed generated outputs, virtual environments, notebook checkpoints, bytecode, private originals and local environment files are ignored. No already-tracked files matched the ignore rules. The largest tracked asset was the dashboard screenshot at 207,351 bytes, well below the 100 MiB regular Git file limit. [GitHub file-size documentation](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github) |
+| Dataset permissions | Reviewed the supplied project, original notebook materials and model provenance. No upstream license or written redistribution grant could be authenticated for the dashboard table or either supplementary dataset. Record the publisher, dataset version and applicable permission for each before making any licensing claim. |
+
+The full original supplementary datasets were unavailable. Their population-level results could not be rerun. The clean installation covered Windows and Python 3.13. The audit did not perform an interactive Desktop session or test a clean installation on macOS or Linux.
+
 ## Independent portfolio review
 
 The version reviewed was commit `5e40400`. The business question is where to test the next unit of acquisition spend. Weekly data from the imported Power BI model feeds the SQLite scorecard, the Python budget notebook, and the marketing decision brief. The campaign and platform notebooks are separate demonstrations.
