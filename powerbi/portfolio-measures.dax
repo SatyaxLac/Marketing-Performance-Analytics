@@ -1,0 +1,20 @@
+// Add each expression as a separate measure on Sheet1 in Power BI Desktop.
+// Set CTR, conversion rate and return on spend to the Percentage format.
+
+Portfolio CTR =
+DIVIDE(SUM('Sheet1'[Clicks]), SUM('Sheet1'[Impressions]))
+
+Portfolio Conversion Rate =
+DIVIDE(SUM('Sheet1'[Conversions]), SUM('Sheet1'[Clicks]))
+
+Portfolio CPC =
+DIVIDE(SUM('Sheet1'[Spend]), SUM('Sheet1'[Clicks]))
+
+Cost per Conversion =
+DIVIDE(SUM('Sheet1'[Spend]), SUM('Sheet1'[Conversions]))
+
+Return on Ad Spend =
+DIVIDE(SUM('Sheet1'[Revenue]), SUM('Sheet1'[Spend]))
+
+Return on Spend =
+DIVIDE(SUM('Sheet1'[Revenue]) - SUM('Sheet1'[Spend]), SUM('Sheet1'[Spend]))

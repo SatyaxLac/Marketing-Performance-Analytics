@@ -1,0 +1,6 @@
+Date,Facebook Ad Campaign,Facebook Ad Views,Facebook Ad Clicks,Facebook Ad Conversions,Cost per Facebook Ad,Facebook Click-Through Rate (Clicks / View),Facebook Conversion Rate (Conversions / Clicks),Facebook Cost per Click (Ad Cost / Clicks),AdWords Ad Campaign,AdWords Ad Views,AdWords Ad Clicks,AdWords Ad Conversions,Cost per AdWords Ad,AdWords Click-Through Rate (Clicks / View),AdWords Conversion Rate (Conversions / Click),AdWords Cost per Click (Ad Cost / Clicks)
+2023-01-01,FB_Camp_C,37639,2172,263,536.08,0.0577,0.1211,0.2468,AW_Camp_X,29859,3840,773,279.09,0.1286,0.2013,0.0727
+2023-01-02,FB_Camp_A,35574,4605,966,302.11,0.1294,0.2098,0.0656,AW_Camp_Y,2247,358,358,1015.37,0.1593,1.0,2.8362
+2023-01-03,FB_Camp_C,18888,560,560,583.55,0.0296,1.0,1.0421,AW_Camp_Z,25564,1210,251,382.83,0.0473,0.2074,0.3164
+2023-01-04,FB_Camp_C,20692,1540,96,949.84,0.0744,0.0623,0.6168,AW_Camp_Z,54109,5713,1124,538.73,0.1056,0.1967,0.0943
+2023-01-05,FB_Camp_A,24501,4578,190,468.92,0.1868,0.0415,0.1024,AW_Camp_Z,47018,920,920,600.19,0.0196,1.0,0.6524
