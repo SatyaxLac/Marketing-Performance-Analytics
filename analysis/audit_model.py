@@ -31,7 +31,7 @@ def main():
     columns = ("dimension segment weeks spend revenue impressions clicks conversions ctr_pct "
                "cvr_pct cpc cost_per_conversion roas return_on_spend_pct").split()
     calculated = pd.DataFrame(expected, columns=columns).round(2)
-    published = pd.read_csv(ROOT / "analysis/scorecard.csv")
+    published = pd.read_csv(ROOT / "reports/scorecard.csv")
     pd.testing.assert_frame_equal(calculated, published, check_dtype=False, check_exact=True)
     print(f"Reconciled {len(source)} source rows and {len(expected)} scorecard rows.")
 

@@ -8,7 +8,8 @@ from run import ROOT, build_scorecard
 
 def main():
     fields, rows = build_scorecard()
-    channels = [dict(zip(fields, row)) for row in rows if row[0] == "Channel"]
+    scorecard = [dict(zip(fields, row)) for row in rows]
+    channels = [record for record in scorecard if record["dimension"] == "Channel"]
     channels.sort(key=lambda row: row["conversions"], reverse=True)
     panels = (("conversions", "Conversions", "{:,.0f}"),
               ("cost_per_conversion", "Spend per conversion", "{:.2f}"),
@@ -16,7 +17,8 @@ def main():
     fig, axes = plt.subplots(1, 3, figsize=(10, 3.4), sharey=True)
     fig.subplots_adjust(left=.16, right=.97, bottom=.17, top=.70, wspace=.23)
     fig.text(.015, .91, "Channel volume and efficiency", fontsize=19, weight="bold", color="#132f41")
-    fig.text(.015, .815, "2023  |  52 weekly observations  |  Rates use channel totals",
+    week_count = sum(row["weeks"] for row in channels)
+    fig.text(.015, .815, f"2023  |  {week_count} weekly observations  |  Rates use channel totals",
              fontsize=10, color="#415564")
     for ax, (key, label, fmt) in zip(axes, panels):
         values = [row[key] for row in channels]
@@ -33,7 +35,7 @@ def main():
         ax.set_axisbelow(True)
     axes[0].set_yticks(range(len(channels)), [row["segment"] for row in channels])
     axes[0].invert_yaxis()
-    fig.savefig(ROOT / "docs" / "channel-performance.png", dpi=180, facecolor="white")
+    fig.savefig(ROOT / "reports" / "channel-performance.png", dpi=180, facecolor="white")
     plt.close(fig)
 
 

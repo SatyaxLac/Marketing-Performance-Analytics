@@ -1,0 +1,5 @@
+# Optional tools for notebooks, Power BI reconciliation and chart generation.
+# The scorecard and its tests run with the Python standard library.
+-r notebooks/requirements.txt
+pbixray==0.15.5
+matplotlib==3.10.3

@@ -41,7 +41,7 @@ class ScorecardTests(unittest.TestCase):
                 self.assertEqual(sum(row[field] for row in rows), self.portfolio[field])
 
     def test_published_scorecard(self):
-        with (ROOT / "analysis" / "scorecard.csv").open(newline="", encoding="utf-8") as src:
+        with (ROOT / "reports" / "scorecard.csv").open(newline="", encoding="utf-8") as src:
             expected = list(csv.DictReader(src))
         self.assertEqual([{k: str(v) for k, v in r.items()} for r in self.summary], expected)
 

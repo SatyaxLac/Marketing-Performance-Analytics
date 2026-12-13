@@ -35,7 +35,7 @@ With all channels, products and dates selected, the original report averages the
 | CPC | 7.13 | 5.19 |
 | Return on spend | 4.33× | 3.11× (310.95%) |
 
-The historical card captioned “Net Conversion” sums `Conversions`. The source contains no refund or reversal field. The archived quarter comparison visually orders quarters by value. Use Q1–Q4 in the [scorecard](../analysis/scorecard.csv) for a chronological review.
+The historical card captioned “Net Conversion” sums `Conversions`. The source contains no refund or reversal field. The archived quarter comparison visually orders quarters by value. Use Q1–Q4 in the [scorecard](../reports/scorecard.csv) for a chronological review.
 
 ## Open and refresh
 
