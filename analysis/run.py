@@ -28,6 +28,8 @@ def read_weekly(path):
                 if None in row or any(not (row[key] or "").strip() for key in FIELDS):
                     raise ValueError("extra or missing field")
                 day = date.fromisoformat(row["Date"])
+                if day.weekday() != 6:
+                    raise ValueError("expected a Sunday week label")
                 if day in seen_dates or row["Quarter"] != f"Q{(day.month - 1) // 3 + 1}":
                     raise ValueError("duplicate date or incorrect quarter")
                 counts = [int(row[key]) for key in COUNTS]
@@ -42,7 +44,8 @@ def read_weekly(path):
                     if not den or not stored.is_finite() or abs(stored - Decimal(num) / den) > tolerance:
                         raise ValueError(f"{key} cannot be reconciled to its components")
                 seen_dates.add(day)
-                records.append(tuple(row[key] for key in DIMENSIONS) + tuple(counts)
+                labels = (day.isoformat(), *(row[key].strip() for key in DIMENSIONS[1:]))
+                records.append(labels + tuple(counts)
                                + tuple(float(rate) for rate in rates))
             except (ValueError, InvalidOperation) as err:
                 raise ValueError(f"{path.name}, row {line}: {err}") from err
@@ -71,6 +74,8 @@ def main():
     parser.add_argument("--input", type=Path, default=INPUT)
     parser.add_argument("--output", type=Path, default=ROOT / "build" / "scorecard.csv")
     args = parser.parse_args()
+    if args.output.exists() and args.input.exists() and args.output.samefile(args.input):
+        parser.error("choose an output file different from the source CSV")
     fields, rows = build_scorecard(args.input)
     args.output.parent.mkdir(exist_ok=True, parents=True)
     with args.output.open("w", encoding="utf-8", newline="") as output:

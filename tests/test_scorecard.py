@@ -1,5 +1,7 @@
 import csv
 import tempfile
+import subprocess
+import sys
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
@@ -48,6 +50,7 @@ class ScorecardTests(unittest.TestCase):
         cases = [([first, first], "duplicate date"), ([dict(first, Quarter="Q4")], "quarter"),
                  ([dict(first, CPC="0")], "CPC"), ([dict(first, ROI="NaN")], "ROI"),
                  ([dict(first, Conversions="99999")], "funnel"),
+                 ([dict(first, Date="2023-01-02")], "Sunday"),
                  ([dict(first, Region="")], "missing field")]
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sample.csv"
@@ -59,6 +62,22 @@ class ScorecardTests(unittest.TestCase):
                         writer.writerows(records)
                     with self.assertRaisesRegex(ValueError, message):
                         read_weekly(path)
+
+    def test_protect_source_and_normalize_channel(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "weekly.csv"
+            with path.open("w", newline="", encoding="utf-8") as dest:
+                writer = csv.DictWriter(dest, FIELDS)
+                writer.writeheader()
+                writer.writerow(dict(self.raw[0], Channel=" Direct Mail "))
+            original = path.read_bytes()
+            self.assertEqual(read_weekly(path)[0][FIELDS.index("Channel")], "Direct Mail")
+            result = subprocess.run([sys.executable, str(ROOT / "analysis/run.py"),
+                                     "--input", str(path), "--output", str(path)],
+                                    capture_output=True, text=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("different from the source", result.stderr)
+            self.assertEqual(path.read_bytes(), original)
 
     def test_zero_conversions_leave_cost_per_conversion_undefined(self):
         with tempfile.TemporaryDirectory() as directory:
